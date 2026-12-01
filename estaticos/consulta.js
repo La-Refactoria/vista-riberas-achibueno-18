@@ -29,7 +29,10 @@ for (const bloque of document.querySelectorAll("[data-consulta]")) {
     ajustarSalida();
     if (!formulario.reportValidity()) return;
     const huespedes = personas.value === "1" ? "1 persona" : personas.value + " personas";
-    const mensaje = "Hola, quisiera consultar disponibilidad de una cabaña para " + huespedes +
+    const saludo = bloque.dataset.cabana
+      ? "Hola, vi la " + bloque.dataset.cabana + " en la maqueta. Quisiera consultar disponibilidad para "
+      : "Hola, quisiera consultar disponibilidad de una cabaña para ";
+    const mensaje = saludo + huespedes +
       ", con llegada el " + fechaChilena(llegada.value) + " y salida el " + fechaChilena(salida.value) + ".";
     const destino = new URL(formulario.action);
     destino.searchParams.set("text", mensaje);

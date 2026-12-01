@@ -238,3 +238,89 @@ footer a, footer a:hover { color: white; }
 @media (prefers-reduced-motion: no-preference) {
   .boton { transition: background-color .15s ease-out; }
 }
+
+.titulo-catalogo { padding-bottom: .8rem; }
+.titulo-catalogo p.nota-muestra, .nota-muestra { color: var(--gris); font-size: .9rem; }
+.selector-capacidad, .enlaces-detalle { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.selector-capacidad { padding: .15rem 0 1.35rem; border-bottom: 1px solid var(--linea); }
+.selector-capacidad a, .enlaces-detalle a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+.grupo-cabanas { padding-top: clamp(1.6rem, 3vw, 3rem); }
+.grupo-cabanas h2 { margin-bottom: 1rem; }
+.abrir-ficha::after { content: ""; position: absolute; inset: 0; }
+.ficha-cabana:focus-within { outline: 3px solid var(--accion); outline-offset: 3px; }
+.ficha-cabana .credito { z-index: 1; }
+.encabezado-detalle { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin: .4rem 0 1.35rem; }
+.encabezado-detalle h1 { font-size: clamp(2.65rem, 4.6vw, 4.2rem); }
+.datos-rapidos { display: flex; flex-wrap: wrap; gap: .05rem .43rem; margin-top: .45rem; color: var(--gris); font-weight: 550; }
+.datos-rapidos span { white-space: nowrap; }
+.datos-rapidos span + span::before { content: "·"; margin-right: .43rem; }
+.tarifa-detalle { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.tarifa-detalle p { white-space: nowrap; }
+.tarifa-detalle strong { font-weight: 700; font-size: 1.55rem; letter-spacing: -.03em; }
+.tarifa-detalle p span { font-size: .9rem; color: var(--gris); }
+.galeria-portada, .galeria-secundaria { display: grid; grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.galeria-secundaria { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: .7rem 0 1rem; }
+.toma { min-width: 0; }
+.ampliar-foto { display: block; width: 100%; padding: 0; border: 0; background: var(--suave); border-radius: .6rem; cursor: zoom-in; }
+.toma img { width: 100%; height: clamp(12rem, 22vw, 19.5rem); object-fit: cover; border-radius: inherit; }
+.galeria-secundaria img { height: clamp(10rem, 18vw, 15rem); }
+.toma figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .05rem .4rem; padding: .35rem .05rem; font-size: .9rem; }
+.toma figcaption a { color: var(--gris); font-size: .78rem; }
+.galeria-resto { margin-top: .2rem; border-bottom: 1px solid var(--linea); }
+.galeria-resto summary { width: fit-content; padding: .55rem 0 .75rem; min-height: 2.75rem; cursor: pointer; font-weight: 650; color: var(--bosque); }
+.visor-foto { width: min(68rem, 94vw); max-height: 94vh; max-height: 94dvh; margin: auto; padding: .6rem 1rem; border: 0; border-radius: .65rem; color: var(--tinta); background: white; }
+.visor-foto::backdrop { background: rgba(8, 24, 17, .86); }
+.visor-barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .45rem; }
+.visor-barra button { padding: .37rem .75rem; min-height: 2.75rem; color: var(--bosque); background: white; border: 1px solid var(--bosque); border-radius: .35rem; cursor: pointer; font: inherit; }
+.visor-foto img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: var(--suave); }
+.visor-foto p { margin-top: .4rem; font-size: .9rem; }
+.presentacion-cabana { padding: clamp(1.25rem, 2.3vw, 2.2rem) 0; }
+.presentacion-cabana > p:first-child { max-width: 66ch; font-size: clamp(1.15rem, 1.6vw, 1.45rem); }
+.presentacion-cabana .nota-muestra { margin-top: .35rem; }
+.detalle-cuerpo { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(19rem, .9fr); align-items: start; gap: clamp(1.8rem, 4.8vw, 5rem); }
+.informacion-cabana { display: grid; gap: clamp(2rem, 3.6vw, 3.1rem); }
+.informacion-cabana h2 { font-size: clamp(1.55rem, 2.6vw, 2.1rem); margin-bottom: .85rem; }
+.habitaciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); padding: 0; list-style: none; column-gap: 1.3rem; }
+.habitaciones li, .espacios > div { border-top: 1px solid var(--linea); padding: .85rem 0 .4rem; }
+.tipo-cama { display: flex; align-items: center; gap: .4rem; color: var(--bosque); font-size: .9rem; font-weight: 600; }
+.habitaciones strong { display: block; margin: .4rem 0 .2rem; }
+.habitaciones p, .espacios dd, .condicion-reserva { color: var(--gris); }
+.habitaciones p { font-size: .94rem; }
+.espacios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.55rem; }
+.espacios dt { font-weight: 700; font-size: 1.07rem; margin-bottom: .25rem; }
+.enlaces-detalle { margin-top: .7rem; }
+.reserva-ficha { position: sticky; top: 1rem; min-width: 0; }
+.reserva-ficha .consulta { display: block; padding: clamp(1rem, 1.6vw, 1.5rem); }
+.reserva-ficha .consulta form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: 1rem; }
+.reserva-ficha .consulta .boton { padding-inline: .35rem; white-space: normal; }
+.reserva-ficha .consulta .boton .icono { display: none; }
+.reserva-ficha .consulta-directa { display: grid; justify-content: stretch; gap: .6rem; margin-top: 1rem; }
+.condicion-reserva { margin-top: .75rem; font-size: .92rem; }
+.volver-cabanas { margin: 1rem 0 2rem; }
+@media (max-width: 60rem) {
+  .detalle-cuerpo { grid-template-columns: 1fr; }
+  .reserva-ficha { position: static; }
+  .toma figcaption .autor { display: none; }
+}
+@media (max-width: 43rem) {
+  .encabezado-detalle { display: grid; grid-template-columns: 1fr; gap: .65rem; margin: .2rem 0 1rem; }
+  .datos-rapidos { font-size: .95rem; }
+  .tarifa-detalle { justify-content: space-between; gap: .45rem; }
+  .tarifa-detalle .boton { min-height: 2.75rem; padding: .5rem .7rem; }
+  .tarifa-detalle strong { font-size: 1.3rem; }
+  .galeria-portada { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .55rem; }
+  .galeria-portada .toma:first-child { grid-column: 1 / -1; }
+  .galeria-portada .toma:first-child img { height: clamp(10rem, 48vw, 16rem); }
+  .galeria-portada img { height: clamp(5.8rem, 26vw, 10rem); }
+  .galeria-secundaria, .espacios { grid-template-columns: 1fr; }
+  .galeria-secundaria img { height: auto; aspect-ratio: 2 / 1; }
+  .habitaciones { grid-template-columns: 1fr; }
+  .habitaciones li { display: grid; grid-template-columns: 1fr; padding: .65rem 0; }
+  .habitaciones strong { margin-top: .15rem; }
+  .galeria-resto summary { font-size: .94rem; }
+  .toma figcaption { font-size: .86rem; padding-block: .22rem; }
+  .galeria-portada .toma:not(:first-child) figcaption { display: grid; }
+}
+@media (max-width: 23rem) {
+  .reserva-ficha .consulta form { grid-template-columns: 1fr; }
+}
