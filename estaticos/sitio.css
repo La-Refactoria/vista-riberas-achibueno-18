@@ -1,0 +1,230 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("tipos/dmsans-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bosque: #164838;
+  --tinta: #152e26;
+  --gris: #4b5a54;
+  --linea: #d7e1da;
+  --suave: #eff5f1;
+  --accion: #a43e1d;
+  --accion-activa: #812c12;
+  --margen: clamp(1.1rem, 5.5vw, 5.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--tinta); background: white; font: 400 1rem/1.55 "DM Sans", Arial, sans-serif; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.12; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.45rem, 4.4vw, 4.25rem); }
+h2 { font-size: clamp(1.8rem, 2.55vw, 2.65rem); }
+h3 { font-size: clamp(1.3rem, 1.7vw, 1.65rem); }
+p { max-width: 61ch; }
+a { color: var(--bosque); text-underline-offset: .23em; }
+a:hover { color: var(--accion); }
+a, summary, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #ad4c20; outline-offset: 4px; }
+main:focus { outline: 0; }
+::selection { background: #cce6d5; color: var(--tinta); }
+.limite { width: min(82rem, calc(100% - 2 * var(--margen))); margin-inline: auto; }
+.saltar { position: absolute; z-index: 9; top: .65rem; left: 1rem; padding: .65rem 1rem; transform: translateY(-170%); background: white; }
+.saltar:focus { transform: none; }
+.cabecera { background: white; border-bottom: 1px solid var(--linea); }
+.barra, .marca, .menu-escritorio, .movil { display: flex; align-items: center; }
+.barra { min-height: 4.65rem; justify-content: space-between; gap: 1rem; position: relative; }
+.marca { gap: .65rem; text-decoration: none; flex-shrink: 0; color: var(--bosque); }
+.marca img { width: 2.7rem; height: 2.7rem; }
+.marca span { display: block; font-size: 1.5rem; letter-spacing: -.055em; line-height: .99; font-weight: 700; }
+.marca small { display: block; font-size: .84rem; line-height: 1.15; letter-spacing: -.01em; margin-top: .12rem; font-weight: 600; }
+.menu-escritorio { gap: clamp(1.05rem, 2.6vw, 2.65rem); }
+.menu-escritorio a { font-size: .96rem; font-weight: 600; padding: .65rem 0; text-decoration: none; }
+.menu-escritorio a.actual:not(.reserva) { text-decoration: underline; text-underline-offset: .52rem; text-decoration-thickness: 2px; }
+.menu-escritorio .reserva, .reserva-movil { border: 1px solid var(--bosque); border-radius: .4rem; padding: .58rem 1.05rem; }
+.menu-escritorio .reserva:hover, .reserva-movil:hover, .menu-escritorio .reserva.actual { background: var(--suave); }
+.movil { display: none; }
+.boton { display: inline-flex; gap: .55rem; align-items: center; justify-content: center; min-height: 2.95rem; padding: .7rem 1.15rem; border-radius: .45rem; border: 1px solid transparent; font: 650 .98rem/1.35 "DM Sans", Arial, sans-serif; text-decoration: none; background: var(--accion); color: white; cursor: pointer; }
+.boton:hover { background: var(--accion-activa); color: white; }
+.boton.secundario { background: white; color: var(--bosque); border-color: var(--bosque); }
+.boton.secundario:hover { background: var(--suave); }
+.enlace { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; }
+.icono, .icono-pin { display: inline-block; width: 1.22em; height: 1.22em; flex: none; vertical-align: -.2em; }
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(22.5rem, 31vw, 32rem); background: #18372b; color: white; }
+.hero-foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,32,23,.89), rgba(13,35,24,.74) 27%, rgba(10,25,16,.24) 55%, rgba(8,20,14,.05) 82%); }
+.hero-texto { padding-block: 2.4rem 3.25rem; }
+.hero h1 { max-width: 13ch; font-size: clamp(3.2rem, 4.6vw, 4.55rem); line-height: .99; letter-spacing: -.04em; font-weight: 700; }
+.lugar { display: inline-flex; align-items: center; gap: .35rem; color: white; margin-top: 1rem; font-weight: 550; }
+.lugar:hover { color: white; text-decoration-thickness: 2px; }
+.hero-texto p { margin-top: .35rem; font-size: 1.08rem; }
+.hero-boton { background: white; color: var(--bosque); margin-top: 1.15rem; }
+.hero-boton:hover { background: #e4eee6; color: var(--bosque); }
+.hero :focus-visible, .foto :focus-visible, footer :focus-visible { outline-color: #f5bd75; }
+.credito { position: absolute; bottom: .55rem; right: .65rem; color: white; background: rgba(14,30,22,.85); font-size: .76rem; border-radius: .22rem; padding: .15rem .4rem; line-height: 1.4; }
+.credito a { color: white; }
+.hero > .credito { bottom: 2.2rem; right: var(--margen); }
+.flotante { position: relative; margin-top: -1.45rem; }
+.consulta { background: white; border: 1px solid var(--linea); border-radius: .8rem; padding: 1.15rem 1.4rem; display: grid; grid-template-columns: minmax(10rem, .85fr) minmax(0, 3.2fr); align-items: center; gap: 1.75rem; }
+.flotante .consulta { box-shadow: 0 .3rem 1rem rgba(22,55,38,.09); }
+.consulta-titulo h2 { font-size: 1.26rem; letter-spacing: -.02em; }
+.consulta-titulo p, .nota { color: var(--gris); font-size: .9rem; margin-top: .25rem; }
+.consulta form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: end; gap: .75rem; }
+.consulta label { display: grid; min-width: 0; gap: .2rem; font-size: .88rem; font-weight: 650; }
+input, select { width: 100%; min-width: 0; min-height: 2.8rem; background: white; color: var(--tinta); border: 1px solid #9baea1; border-radius: .35rem; padding: .45rem .65rem; font: 450 1rem "DM Sans", Arial, sans-serif; }
+select { appearance: none; padding-right: 2rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23164838' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right .65rem center; }
+.consulta .boton { min-height: 2.85rem; }
+.consulta-directa { display: flex; align-items: center; justify-content: end; gap: 1.25rem; }
+.seccion { padding-block: clamp(2.8rem, 4.4vw, 4.5rem); }
+.titulo-fila { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.titulo-fila p, .titulo-interior p, .cierre p { margin-top: .4rem; color: var(--gris); }
+.alojamientos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.05rem, 2.3vw, 2rem); }
+.ficha-cabana { position: relative; display: grid; background: white; border: 1px solid var(--linea); border-radius: .7rem; overflow: hidden; }
+.foto { position: relative; min-width: 0; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+.compactos .ficha-cabana { grid-template-columns: minmax(0, .85fr) minmax(0, 1.12fr); }
+.compactos .foto { min-height: 13rem; }
+.ficha-datos { padding: clamp(.95rem, 1.7vw, 1.55rem); display: flex; align-items: flex-start; flex-direction: column; }
+.ficha-datos h2, .ficha-datos h3 { font-size: clamp(1.23rem, 1.65vw, 1.65rem); }
+.atributos { display: flex; flex-wrap: wrap; column-gap: .85rem; row-gap: .25rem; font-size: .9rem; color: var(--gris); margin: .6rem 0; }
+.atributos span { display: flex; gap: .35rem; align-items: center; }
+.atributos .icono { width: 1.08rem; height: 1.08rem; }
+.precio { margin-top: auto; padding-top: .35rem; font-variant-numeric: tabular-nums; }
+.precio strong { font-size: clamp(1.3rem, 1.85vw, 1.7rem); line-height: 1.1; }
+.precio span { color: var(--gris); font-size: .87rem; }
+.ficha-datos .enlace { padding-block: .42rem; min-height: 2.5rem; }
+.completos .foto { height: clamp(12.5rem, 18vw, 18rem); }
+.completos .ficha-datos { padding: 1.3rem 1.45rem 1.5rem; }
+.completos .precio { padding-top: 1rem; }
+.completos .boton { margin-top: .8rem; }
+.distribucion { color: var(--gris); }
+.banda { background: var(--suave); padding-block: .75rem; }
+.complejo-portada, .camping, .instalaciones, .llegada, .contacto { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.6rem, 4vw, 4rem); }
+.complejo-portada, .camping { align-items: center; }
+.complejo-portada .foto, .camping .foto, .instalaciones .foto { aspect-ratio: 1.6; border-radius: .65rem; overflow: hidden; }
+.complejo-portada p, .camping p { margin-top: .65rem; }
+.servicios { padding: 0; list-style: none; display: grid; gap: 1rem 1.6rem; }
+.servicios li { display: flex; align-items: center; gap: .65rem; }
+.servicios .icono, .lista-iconos .icono { width: 1.6rem; height: 1.6rem; color: var(--bosque); }
+.cortos { grid-template-columns: 1fr 1fr; margin-block: 1.3rem; }
+.equipamiento { grid-template-columns: repeat(3, 1fr); margin-top: 1.2rem; }
+.equipamiento li { padding-block: .65rem; }
+.pie-visita, .cierre { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; padding-block: 2rem; }
+.pie-visita > div { display: flex; align-items: center; gap: .65rem; }
+.migas { display: flex; gap: .55rem; align-items: center; padding-block: 1rem .85rem; font-size: .9rem; color: var(--gris); }
+.titulo-interior { padding: .6rem 0 1.7rem; }
+.instalaciones { padding-bottom: clamp(2.4rem, 4vw, 4rem); }
+.lista-iconos { padding: 0; list-style: none; }
+.lista-iconos li { display: flex; align-items: start; gap: .85rem; padding: 1rem 0; border-bottom: 1px solid var(--linea); }
+.lista-iconos li:first-child { padding-top: .3rem; }
+.lista-iconos h2, .datos-contacto h2, .condiciones h2, .panel-practico h2 { font-size: 1.35rem; letter-spacing: -.018em; }
+.lista-iconos p { color: var(--gris); margin-top: .3rem; }
+.tarifario, .datos { margin-block: 1rem; }
+.tarifario > div, .datos > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--linea); }
+.tarifario dd, .datos dd { font-weight: 600; text-align: right; }
+.camping .boton { margin-top: .95rem; }
+.llegada, .contacto { align-items: start; padding-bottom: clamp(3rem, 5vw, 5rem); }
+.panel-practico p { margin-top: .6rem; }
+.panel-mapa { min-width: 0; }
+.panel-mapa .foto { height: clamp(12rem, 17vw, 17rem); overflow: hidden; border-radius: .6rem .6rem 0 0; }
+.mapa { border: 1px solid var(--linea); border-radius: 0 0 .6rem .6rem; }
+.mapa summary { cursor: pointer; padding: 1rem; color: var(--bosque); font-weight: 650; }
+.mapa iframe { border: 0; width: 100%; height: 21.25rem; display: block; }
+.contacto { grid-template-columns: 1.25fr .85fr; }
+.reserva-amplia .consulta { display: block; padding: 1.45rem; background: var(--suave); }
+.reserva-amplia .consulta-titulo h2 { font-size: 1.5rem; }
+.reserva-amplia form { margin-top: 1rem; grid-template-columns: 1fr 1fr; }
+.reserva-amplia .consulta-directa { margin-top: .8rem; flex-wrap: wrap; justify-content: start; }
+.condiciones { padding: 1.4rem .1rem 0; }
+.condiciones ol { padding-left: 1.25rem; margin-top: .6rem; }
+.condiciones li { padding-block: .25rem; }
+.datos-contacto { border: 1px solid var(--linea); border-radius: .65rem; overflow: hidden; }
+.datos-contacto .foto { height: clamp(11rem, 14vw, 14rem); }
+.datos-contacto > div { padding: 1.2rem; }
+.telefono { display: inline-block; font-weight: 650; font-size: 1.35rem; margin: .4rem 0; }
+.otros { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .7rem; }
+.falta { min-height: 56vh; padding-block: 5rem; }
+.falta p { margin: 1rem 0; }
+footer { background: #123c2e; color: white; }
+.pie { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.8rem; }
+.pie strong { font-size: 1.18rem; }
+.pie span { display: block; font-size: .92rem; color: #d1e2d5; }
+.pie > div:last-child { display: flex; gap: 1.5rem; }
+footer a, footer a:hover { color: white; }
+@media (max-width: 63rem) {
+  .consulta { grid-template-columns: 1fr; gap: .8rem; }
+  .consulta-titulo { display: flex; align-items: baseline; gap: .85rem; flex-wrap: wrap; }
+  .consulta-titulo p { margin: 0; }
+  .consulta-directa { justify-content: start; }
+  .compactos .ficha-cabana { grid-template-columns: 1fr; }
+  .compactos .foto { height: 11rem; min-height: 0; }
+}
+@media (max-width: 52rem) {
+  .barra { min-height: 4rem; }
+  .menu-escritorio { display: none; }
+  .movil { display: flex; gap: .75rem; }
+  .reserva-movil { padding: .48rem .68rem; font-size: .92rem; font-weight: 650; text-decoration: none; }
+  .menu-movil summary { display: flex; align-items: center; gap: .4rem; min-height: 2.8rem; padding: .4rem .1rem; font-weight: 650; cursor: pointer; }
+  .menu-movil summary::-webkit-details-marker { display: none; }
+  .icono-menu { width: 1.1rem; height: .6rem; border-block: 2px solid currentColor; }
+  .menu-movil[open] .icono-menu { height: 2px; border-bottom: none; }
+  .menu-movil nav { position: absolute; z-index: 7; top: 100%; left: calc(0rem - var(--margen)); right: calc(0rem - var(--margen)); display: grid; background: white; padding: .35rem var(--margen) .8rem; border-block: 1px solid var(--linea); }
+  .menu-movil nav a { padding: .68rem .3rem; min-height: 2.85rem; border-bottom: 1px solid var(--linea); text-decoration: none; }
+  .menu-movil .actual { font-weight: 700; text-decoration: underline; }
+  .equipamiento { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 43rem) {
+  .marca { gap: .45rem; }
+  .marca img { width: 2.35rem; height: 2.35rem; }
+  .marca span { font-size: 1.28rem; }
+  .marca small { font-size: .78rem; }
+  .hero { min-height: 24rem; align-items: end; }
+  .hero-foto { object-position: 65% 42%; }
+  .hero::before { background: linear-gradient(0deg, rgba(9,28,20,.94) 0%, rgba(9,28,20,.8) 42%, rgba(9,28,20,.51) 69%, rgba(9,28,20,.08)); }
+  .hero-texto { padding: 5.4rem 0 2.35rem; }
+  .hero h1 { font-size: clamp(2.6rem, 9vw, 3.55rem); }
+  .hero-texto p { font-size: .99rem; max-width: 32ch; }
+  .lugar { margin-top: .55rem; }
+  .hero-boton { margin-top: .8rem; }
+  .hero > .credito { top: .5rem; right: .65rem; bottom: auto; }
+  .flotante { margin-top: -1.2rem; }
+  .consulta { padding: .95rem; gap: .7rem; border-radius: .6rem; }
+  .consulta-titulo { display: block; }
+  .consulta-titulo p { font-size: .85rem; }
+  .consulta form { grid-template-columns: 1fr 1fr; gap: .55rem; }
+  .consulta label { gap: .1rem; }
+  .consulta .boton { font-size: .9rem; padding-inline: .5rem; white-space: nowrap; }
+  .consulta .boton .icono { width: 1rem; }
+  .consulta-directa { display: grid; gap: .6rem; }
+  .titulo-fila { display: block; margin-bottom: .9rem; }
+  .titulo-fila .enlace { margin-top: .2rem; }
+  .alojamientos, .complejo-portada, .camping, .instalaciones, .llegada, .contacto { grid-template-columns: 1fr; }
+  .compactos .ficha-cabana { grid-template-columns: minmax(0,.73fr) minmax(0,1.15fr); }
+  .compactos .foto { height: 100%; }
+  .compactos .credito { left: .35rem; right: auto; bottom: .35rem; }
+  .compactos .credito .autor { display: none; }
+  .completos .foto { height: clamp(11.8rem, 45vw, 17rem); }
+  .seccion { padding-block: 2.3rem; }
+  .equipamiento { grid-template-columns: 1fr; gap: .1rem; }
+  .cortos { gap: .8rem; }
+  .cierre, .pie-visita, .pie { align-items: start; flex-direction: column; gap: .7rem; }
+  .pie-visita { padding-block: 1.25rem; }
+  .titulo-interior { padding-top: .3rem; }
+  .titulo-interior p { margin-top: .6rem; }
+  .instalaciones { gap: 1.15rem; }
+  .camping { gap: 1.25rem; }
+  .datos > div, .tarifario > div { flex-wrap: wrap; gap: .15rem .75rem; }
+  .reserva-amplia .consulta { padding: 1rem; }
+}
+@media (max-width: 23rem) {
+  .movil { gap: .4rem; }
+  .compactos .ficha-cabana { grid-template-columns: 1fr; }
+  .compactos .foto { height: 9.5rem; }
+  .consulta .boton .icono { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boton { transition: background-color .15s ease-out; }
+}
