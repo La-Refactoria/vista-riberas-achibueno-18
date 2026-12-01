@@ -113,8 +113,11 @@
 .marco-mapa img { width: 100%; height: clamp(12.5rem, 23vw, 20rem); object-fit: cover; }
 .explorar-mapa summary { position: absolute; z-index: 1; right: .6rem; top: .6rem; display: flex; align-items: center; gap: .35rem; min-height: 2.4rem; padding: .4rem .65rem; border: 1px solid var(--linea); border-radius: .4rem; background: white; color: var(--bosque); font-size: .82rem; font-weight: 650; cursor: pointer; }
 .explorar-mapa summary::-webkit-details-marker { display: none; }
+.marco-mapa:has(.explorar-mapa[open]) > img { height: clamp(18rem, 30vw, 25rem); visibility: hidden; }
+.marco-mapa:has(.explorar-mapa[open]) { background: var(--suave); }
+.explorar-mapa[open] summary { top: auto; right: .42rem; bottom: .3rem; }
 .explorar-mapa:not([open]) summary span:last-child, .explorar-mapa[open] summary span:first-of-type { display: none; }
-.explorar-mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--suave); }
+.explorar-mapa iframe { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 3.1rem); border: 0; background: var(--suave); }
 .mapa-ficha figcaption { color: var(--gris); font-size: .77rem; text-align: right; margin-top: .2rem; }
 .pie-mapa { font-size: .9rem; }
 .indicaciones { margin: 1.3rem 0 .8rem; }
