@@ -194,7 +194,8 @@ footer a, footer a:hover { color: white; }
   .consulta { padding: .95rem; gap: .7rem; border-radius: .6rem; }
   .consulta-titulo { display: block; }
   .consulta-titulo p { font-size: .85rem; }
-  .consulta form { grid-template-columns: 1fr 1fr; gap: .55rem; }
+  .consulta form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  input[type="date"] { padding-inline: .4rem; }
   .consulta label { gap: .1rem; }
   .consulta .boton { font-size: .9rem; padding-inline: .5rem; white-space: nowrap; }
   .consulta .boton .icono { width: 1rem; }
@@ -219,11 +220,20 @@ footer a, footer a:hover { color: white; }
   .datos > div, .tarifario > div { flex-wrap: wrap; gap: .15rem .75rem; }
   .reserva-amplia .consulta { padding: 1rem; }
 }
+@media (max-width: 26rem) {
+  .consulta .boton .icono { display: none; }
+}
 @media (max-width: 23rem) {
   .movil { gap: .4rem; }
   .compactos .ficha-cabana { grid-template-columns: 1fr; }
   .compactos .foto { height: 9.5rem; }
-  .consulta .boton .icono { display: none; }
+}
+@media (max-width: 21.5rem) {
+  .barra { width: calc(100% - 1.25rem); gap: .4rem; }
+  .marca img { width: 1.95rem; height: 1.95rem; }
+  .reserva-movil { padding-inline: .45rem; }
+  .menu-movil nav { left: -.625rem; right: -.625rem; }
+  .consulta form { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .boton { transition: background-color .15s ease-out; }
