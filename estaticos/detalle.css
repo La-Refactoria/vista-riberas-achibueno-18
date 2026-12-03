@@ -74,7 +74,8 @@
 .acceso-complejo .servicios-ficha { margin-block: .8rem; }
 .acceso-complejo > a, .indicaciones > a { font-size: .92rem; }
 .reserva-ficha { grid-column: 2; grid-row: 1 / 4; position: sticky; top: 1.3rem; min-width: 0; }
-.consulta-alojamiento { display: block; border-color: #c9d6cc; padding: clamp(1rem, 1.7vw, 1.45rem); border-radius: .85rem; box-shadow: 0 .35rem 1.2rem #193b2910; }
+.consulta-alojamiento { display: block; border: 0; background: var(--suave); padding: clamp(1rem, 1.7vw, 1.45rem); border-radius: .85rem; }
+.campos-reserva { background: white; }
 .consulta-alojamiento h2 { font-size: 1.18rem; }
 .tarifa-noche { display: flex; align-items: baseline; gap: .4rem; margin-top: .45rem; }
 .tarifa-noche strong { font-size: clamp(1.8rem, 2.3vw, 2.25rem); letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -131,7 +132,16 @@
 .indicaciones { margin: 1.3rem 0 .8rem; }
 .indicaciones p { padding-block: .65rem .25rem; }
 .nota-ficha { font-size: .83rem; color: var(--gris); }
-.volver-cabanas { margin-top: .5rem; }
+.extra-tinaja { display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr); gap: 1rem; align-items: center; margin-top: 1.6rem; padding: .8rem; background: var(--suave); border-radius: .75rem; }
+.extra-tinaja .foto { aspect-ratio: 1.3; border-radius: .5rem; overflow: hidden; }
+.extra-tinaja h3 { font-size: 1.12rem; }
+.extra-tinaja p { margin-top: .2rem; font-size: .93rem; color: var(--gris); }
+.extra-tinaja a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.6rem; font-weight: 650; }
+.resenas-ficha .citas { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.1rem; }
+.resenas-ficha .fuente-resenas { margin-top: .9rem; }
+.otras-cabanas { margin-top: clamp(1.6rem, 3vw, 2.6rem); padding-block: clamp(1.6rem, 3vw, 2.6rem) clamp(2.4rem, 4vw, 3.6rem); border-top: 1px solid var(--linea); }
+.otras-cabanas h2 { font-size: clamp(1.5rem, 2.2vw, 1.95rem); letter-spacing: -.035em; }
+.volver-cabanas { gap: .35rem; }
 @media (max-width: 56rem) {
   .ficha-alojamiento { width: min(45rem, calc(100% - 2 * var(--margen))); }
   .disposicion-ficha { display: flex; flex-direction: column; }
@@ -168,4 +178,6 @@
   .meses { grid-template-columns: 1fr; }
   .dias-mes button { min-height: 2.65rem; }
   .pie-mapa { align-items: start; }
+  .extra-tinaja { grid-template-columns: 6.5rem minmax(0, 1fr); gap: .8rem; }
+  .resenas-ficha .citas { grid-template-columns: 1fr; }
 }

@@ -24,7 +24,8 @@ h1, h2, h3 { line-height: 1.12; font-weight: 700; letter-spacing: -.035em; text-
 h1 { font-size: clamp(2.45rem, 4.4vw, 4.25rem); }
 h2 { font-size: clamp(1.8rem, 2.55vw, 2.65rem); }
 h3 { font-size: clamp(1.3rem, 1.7vw, 1.65rem); }
-p { max-width: 61ch; }
+p { max-width: 61ch; text-wrap: pretty; }
+li { text-wrap: pretty; }
 a { color: var(--bosque); text-underline-offset: .23em; }
 a:hover { color: var(--accion); }
 a, summary, button { -webkit-tap-highlight-color: transparent; }
@@ -37,10 +38,8 @@ main:focus { outline: 0; }
 .cabecera { background: white; border-bottom: 1px solid var(--linea); }
 .barra, .marca, .menu-escritorio, .movil { display: flex; align-items: center; }
 .barra { min-height: 4.65rem; justify-content: space-between; gap: 1rem; position: relative; }
-.marca { gap: .65rem; text-decoration: none; flex-shrink: 0; color: var(--bosque); }
-.marca img { width: 2.7rem; height: 2.7rem; }
-.marca span { display: block; font-size: 1.5rem; letter-spacing: -.055em; line-height: .99; font-weight: 700; }
-.marca small { display: block; font-size: .84rem; line-height: 1.15; letter-spacing: -.01em; margin-top: .12rem; font-weight: 600; }
+.marca { text-decoration: none; flex-shrink: 0; }
+.marca img { width: auto; height: 4rem; }
 .menu-escritorio { gap: clamp(1.05rem, 2.6vw, 2.65rem); }
 .menu-escritorio a { font-size: .96rem; font-weight: 600; padding: .65rem 0; text-decoration: none; }
 .menu-escritorio a.actual:not(.reserva) { text-decoration: underline; text-underline-offset: .52rem; text-decoration-thickness: 2px; }
@@ -150,10 +149,20 @@ select { appearance: none; padding-right: 2rem; background: white url("data:imag
 .falta p { margin: 1rem 0; }
 footer { background: #123c2e; color: white; }
 .pie { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.8rem; }
-.pie strong { font-size: 1.18rem; }
-.pie span { display: block; font-size: .92rem; color: #d1e2d5; }
-.pie > div:last-child { display: flex; gap: 1.5rem; }
+.pie-marca { display: flex; align-items: center; gap: 1.2rem; }
+.pie-marca img { width: auto; height: 3.7rem; }
+.pie-marca span { max-width: 22ch; font-size: .92rem; line-height: 1.45; color: #d1e2d5; }
+.pie-contacto { display: flex; align-items: center; gap: 1.4rem; }
+.pie-telefono { font-weight: 650; font-size: 1.05rem; }
+.redes { display: flex; gap: .55rem; }
+.redes a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; }
+.redes a:hover { background: rgba(255,255,255,.12); }
+.redes .icono { width: 1.3rem; height: 1.3rem; }
 footer a, footer a:hover { color: white; }
+.whatsapp-flotante { position: fixed; z-index: 6; right: clamp(.9rem, 2.2vw, 1.8rem); bottom: clamp(.9rem, 2.2vw, 1.8rem); display: inline-flex; align-items: center; gap: .5rem; min-height: 3.2rem; padding: .6rem 1.15rem .6rem .95rem; border-radius: 2rem; background: var(--accion); color: white; font-weight: 650; text-decoration: none; box-shadow: 0 .3rem .9rem rgba(0,0,0,.2); }
+.whatsapp-flotante:hover { background: var(--accion-activa); color: white; }
+.whatsapp-flotante .icono { width: 1.45rem; height: 1.45rem; }
+footer { padding-bottom: 4.2rem; }
 @media (max-width: 63rem) {
   .consulta { grid-template-columns: 1fr; gap: .8rem; }
   .consulta-titulo { display: flex; align-items: baseline; gap: .85rem; flex-wrap: wrap; }
@@ -177,10 +186,7 @@ footer a, footer a:hover { color: white; }
   .equipamiento { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 43rem) {
-  .marca { gap: .45rem; }
-  .marca img { width: 2.35rem; height: 2.35rem; }
-  .marca span { font-size: 1.28rem; }
-  .marca small { font-size: .78rem; }
+  .marca img { height: 3.1rem; }
   .hero { min-height: 24rem; align-items: end; }
   .hero-foto { object-position: 65% 42%; }
   .hero::before { background: linear-gradient(0deg, rgba(9,28,20,.94) 0%, rgba(9,28,20,.8) 42%, rgba(9,28,20,.51) 69%, rgba(9,28,20,.08)); }
@@ -230,7 +236,7 @@ footer a, footer a:hover { color: white; }
 }
 @media (max-width: 21.5rem) {
   .barra { width: calc(100% - 1.25rem); gap: .4rem; }
-  .marca img { width: 1.95rem; height: 1.95rem; }
+  .marca img { height: 2.45rem; }
   .reserva-movil { padding-inline: .45rem; }
   .menu-movil nav { left: -.625rem; right: -.625rem; }
   .consulta form { grid-template-columns: 1fr; }
@@ -249,3 +255,74 @@ footer a, footer a:hover { color: white; }
 .abrir-ficha::after { content: ""; position: absolute; inset: 0; }
 .ficha-cabana:focus-within { outline: 3px solid var(--accion); outline-offset: 3px; }
 .ficha-cabana .credito { z-index: 1; }
+
+.nota-google { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .65rem; margin-top: .8rem; }
+.estrellas { width: 6.3rem; height: auto; color: #d4921b; }
+.nota-google strong { font-size: 1.15rem; }
+.resenas { display: grid; grid-template-columns: minmax(15rem, .8fr) minmax(0, 1.75fr); gap: 1.4rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.resumen-resenas .enlace { margin-top: .35rem; }
+.citas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem clamp(1.2rem, 2.6vw, 2.4rem); }
+.citas li { padding-top: 1rem; border-top: 2px solid var(--bosque); }
+.citas blockquote { margin: 0; }
+.citas p { font-size: clamp(1.12rem, 1.45vw, 1.32rem); font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
+.fuente-resenas { grid-column: 1 / -1; font-size: .84rem; color: var(--gris); }
+.experiencias { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(2, clamp(10.5rem, 16.5vw, 15.5rem)); gap: .8rem; }
+.experiencia { position: relative; overflow: hidden; border-radius: .7rem; background: var(--suave); }
+.experiencia:first-child { grid-row: 1 / 3; }
+.experiencia:nth-child(4) { grid-column: 2 / 4; }
+.experiencia img { width: 100%; height: 100%; object-fit: cover; }
+.experiencia figcaption { position: absolute; inset: auto 0 0; display: grid; gap: .1rem; padding: 2.6rem 1rem .9rem; color: white; background: linear-gradient(0deg, rgba(9,28,20,.88), rgba(9,28,20,.55) 55%, rgba(9,28,20,0)); }
+.experiencia strong { font-size: 1.14rem; letter-spacing: -.015em; }
+.experiencia span { font-size: .9rem; color: #e4eee7; }
+.precio-camping { margin-top: 1rem; font-variant-numeric: tabular-nums; }
+.precio-camping strong { font-size: clamp(1.45rem, 2vw, 1.8rem); }
+.precio-camping span { color: var(--gris); font-size: .92rem; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: 1.1rem; }
+.camping .acciones .boton { margin-top: 0; }
+.pasos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem clamp(1.4rem, 3vw, 3rem); counter-reset: paso; }
+.pasos li { counter-increment: paso; position: relative; padding-top: 1.3rem; border-top: 1px solid var(--linea); }
+.pasos li::before { content: counter(paso); position: absolute; top: 1.3rem; right: 0; font-size: .86rem; font-weight: 650; color: var(--gris); font-variant-numeric: tabular-nums; }
+.pasos .icono { width: 2rem; height: 2rem; color: var(--bosque); }
+.pasos h3 { margin-top: .75rem; font-size: 1.22rem; letter-spacing: -.02em; }
+.pasos p { margin-top: .35rem; color: var(--gris); }
+.llegar-portada { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(1.6rem, 4vw, 4rem); align-items: center; }
+.llegar-portada p { margin-top: .65rem; }
+.mapa-portada img { width: 100%; height: auto; border: 1px solid var(--linea); border-radius: .7rem; }
+.mapa-portada figcaption { margin-top: .25rem; text-align: right; font-size: .77rem; color: var(--gris); }
+.preguntas { padding-bottom: clamp(3rem, 5vw, 5rem); }
+.lista-preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.6rem, 4vw, 3.5rem); margin-top: .9rem; }
+.lista-preguntas details { border-bottom: 1px solid var(--linea); }
+.lista-preguntas summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.4rem; padding-block: .8rem; font-weight: 650; cursor: pointer; list-style: none; }
+.lista-preguntas summary::-webkit-details-marker { display: none; }
+.lista-preguntas summary .icono { color: var(--bosque); }
+.lista-preguntas details[open] summary .icono { transform: rotate(180deg); }
+.lista-preguntas p { padding-bottom: 1rem; color: var(--gris); }
+@media (max-width: 63rem) {
+  .citas { grid-template-columns: 1fr; }
+}
+@media (max-width: 52rem) {
+  .resenas, .llegar-portada { grid-template-columns: 1fr; }
+  .citas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lista-preguntas { grid-template-columns: 1fr; }
+}
+@media (max-width: 43rem) {
+  .citas { grid-template-columns: 1fr; gap: .9rem; }
+  .experiencias { grid-template-columns: 1fr 1fr; grid-template-rows: 13rem 10rem 10rem; gap: .55rem; }
+  .experiencia:first-child { grid-row: auto; grid-column: 1 / -1; }
+  .experiencia:nth-child(4) { grid-column: 1 / -1; }
+  .experiencia figcaption { padding: 2rem .75rem .7rem; }
+  .experiencia span { display: none; }
+  .experiencia:first-child span, .experiencia:nth-child(4) span { display: block; }
+  .pasos { grid-template-columns: 1fr; gap: 1rem; }
+  .pie-marca { flex-direction: column; align-items: start; gap: .6rem; }
+  .pie-marca img { height: 3.2rem; }
+  .whatsapp-flotante { padding: 0; width: 3.4rem; height: 3.4rem; justify-content: center; border-radius: 50%; }
+  .whatsapp-flotante span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 56rem) {
+  body:has(.reserva-compacta) .whatsapp-flotante { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lista-preguntas summary .icono { transition: transform .2s ease-out; }
+  .whatsapp-flotante, .redes a { transition: background-color .15s ease-out; }
+}
