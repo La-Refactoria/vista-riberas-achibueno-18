@@ -150,7 +150,7 @@ select { appearance: none; padding-right: 2rem; background: white url("data:imag
 footer { background: #123c2e; color: white; }
 .pie { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.8rem; }
 .pie-marca { display: flex; align-items: center; gap: 1.2rem; }
-.pie-marca img { width: auto; height: 3.7rem; }
+.pie-marca img { width: auto; height: 3.7rem; box-sizing: content-box; padding: .5rem .85rem; background: white; border-radius: 10px; }
 .pie-marca span { max-width: 22ch; font-size: .92rem; line-height: 1.45; color: #d1e2d5; }
 .pie-contacto { display: flex; align-items: center; gap: 1.4rem; }
 .pie-telefono { font-weight: 650; font-size: 1.05rem; }
